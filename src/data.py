@@ -1,0 +1,1 @@
+# učitavanje skupova podataka, podjela train/val/test
