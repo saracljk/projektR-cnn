@@ -36,13 +36,16 @@ def show_images(loader, mean, std, classes=None, n=16):
     import matplotlib.pyplot as plt
 
     images, labels = next(iter(loader))
-    images = images[:n]*torch.tensor(std).view(3,1,1)+torch.tensor(mean).view(3,1,1) # ponistavanje normalizacije
+    images, labels = images[:n], labels[:n]          
+    images = images * torch.tensor(std).view(3, 1, 1) + torch.tensor(mean).view(3, 1, 1)
+
     cols = 8
-    rows = (len(images) + cols-1)
-    fig, axes = plt.subplots(rows, cols, figsize=(cols*1.6, rows*1.8))
-    for ax, img, label in zip(axes.flat, images, labels):
-        ax.imshow(img.permute(1,2,0).clamp(0,1).numpy())
-        ax.set_title(classes[label] if classes else int(label), fontsize=8)
+    rows = (len(images) + cols - 1) // cols        
+    fig, axes = plt.subplots(rows, cols, figsize=(cols * 1.6, rows * 1.8))
+    for ax in axes.flat:                             
         ax.axis("off")
+    for ax, img, label in zip(axes.flat, images, labels):
+        ax.imshow(img.permute(1, 2, 0).clamp(0, 1).numpy())
+        ax.set_title(classes[label] if classes else int(label), fontsize=8)
     plt.tight_layout()
     plt.show()
