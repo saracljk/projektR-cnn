@@ -59,3 +59,7 @@ for images, labels in train_loader:   # jedna epoha
 python -m src.data
 ```
 Ispiše veličine skupova i oblik jednog batcha za sva tri dataseta.
+
+## Pokretanje na Colabu
+https://colab.research.google.com/github/saracljk/projektR-cnn/blob/main/notebooks/colab_run.ipynb
+(Runtime → Change runtime type → T4 GPU, pa pokrenuti ćelije redom)
