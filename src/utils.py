@@ -41,7 +41,7 @@ def show_images(loader, mean, std, classes=None, n=16):
     rows = (len(images) + cols-1)
     fig, axes = plt.subplots(rows, cols, figsize=(cols*1.6, rows*1.8))
     for ax, img, label in zip(axes.flat, images, labels):
-        ax.imgshow(img.permute(1,2,0).clamp(0,1).numpy())
+        ax.imshow(img.permute(1,2,0).clamp(0,1).numpy())
         ax.set_title(classes[label] if classes else int(label), fontsize=8)
         ax.axis("off")
     plt.tight_layout()
